@@ -4,6 +4,7 @@ local L = {}; app.L = L;
 -- English Strings
 L.DATAFORAZEROTH = "|TInterface/Addons/DataForAzeroth/assets/Logo:0|t Data for Azeroth";
 L.RANK_FORMAT = "World #%s  Region #%s  Realm #%s";
+L.RANK_FOREVER_FORMAT = "World #%s  Region #%s  Ruleset #%s";
 L.RANK_CONNECTED_FORMAT = "World #%s  Region #%s  Connected #%s  Realm #%s";
 
 L.SETTINGS_GENERAL = "General";

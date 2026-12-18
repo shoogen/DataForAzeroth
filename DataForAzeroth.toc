@@ -1,17 +1,23 @@
 ## Title: Data for Azeroth
 ## Author: shoogen
 ## IconTexture: Interface/Addons/DataForAzeroth/assets/Logo
-## Interface: 120107
+## Interface: 16001, 120107
 ## Version: @project-version@
 ## X-Curse-Project-ID: 1309636
 ## X-Wago-ID: YK9EZlKL
 ## SavedVariables: DFA_MAIN, DFA_SETTINGS
 
-db\max.lua
-db\us.lua
-db\eu.lua
-db\tw.lua
-db\kr.lua
+db\retail\max.lua
+db\retail\us.lua
+db\retail\eu.lua
+db\retail\tw.lua
+db\retail\kr.lua
+
+db\forever\max.lua
+db\forever\us.lua
+db\forever\eu.lua
+db\forever\tw.lua
+db\forever\kr.lua
 
 Setup.lua
 Localization.lua

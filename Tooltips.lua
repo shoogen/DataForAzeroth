@@ -101,7 +101,8 @@ local function AttachCharacterData(self, guid)
                 if data[4] > 0 then
                     self:AddLine(L.RANK_CONNECTED_FORMAT:format(GetRankColorText(data[2]), GetRankColorText(data[3]), GetRankColorText(data[4]), GetRankColorText(data[5])));
                 else
-                    self:AddLine(L.RANK_FORMAT:format(GetRankColorText(data[2]), GetRankColorText(data[3]), GetRankColorText(data[5])));
+                    local str = app.FOREVER and L.RANK_FOREVER_FORMAT or L.RANK_FORMAT
+                    self:AddLine(str:format(GetRankColorText(data[2]), GetRankColorText(data[3]), GetRankColorText(data[5])));
                 end
             end
         elseif app.ALTS[guid] == nil then
@@ -122,8 +123,14 @@ local TooltipUtil = TooltipUtil;
 local function AttachTooltip(self, ttdata)
     if CanAttachTooltips() and not self.DataForAzerothProcessing then
         self.DataForAzerothProcessing = true;
-        AttachCharacterData(self, select(3, TooltipUtil.GetDisplayedUnit(self)));
-        
+
+        if app.FOREVER then
+            local first, last = UnitName(select(2, TooltipUtil.GetDisplayedUnit(self)));
+            AttachCharacterData(self, (first or "") .. " " .. (last or ""));
+        else
+            AttachCharacterData(self, select(3, TooltipUtil.GetDisplayedUnit(self)));
+        end
+
         -- Ensure that the processing state gets removed once the tooltip is cleared
         if not self.DataForAzerothOnTooltipClearedHook then
             pcall(self.HookScript, self, "OnTooltipCleared", ClearTooltip)
@@ -147,7 +154,7 @@ local function AddGuildRosterTooltip()
             button:HookScript("OnEnter", function(self)
                 local memberInfo = self.GetMemberInfo and self:GetMemberInfo()
                 if not memberInfo then return end
-                AttachCharacterData(GameTooltip, memberInfo.guid)
+                AttachCharacterData(GameTooltip, app.FOREVER and memberInfo.name or memberInfo.guid)
 
                 GameTooltip:Show()
             end)
